@@ -1,14 +1,12 @@
 # fuzzdiff
 
 [![ci](https://github.com/samiali38183/fuzzdiff/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/samiali38183/fuzzdiff/actions/workflows/ci.yml)
-[![fuzz](https://github.com/samiali38183/fuzzdiff/actions/workflows/fuzz.yml/badge.svg)](https://github.com/samiali38183/fuzzdiff/actions/workflows/fuzz.yml)
 
-HTTP servers read bytes from strangers, and the parser that does it is a common place for
-memory-safety bugs. fuzzdiff is a Rust port of [picohttpparser](https://github.com/h2o/picohttpparser),
+fuzzdiff is a Rust port of [picohttpparser](https://github.com/h2o/picohttpparser),
 a small C parser for HTTP/1.x requests, responses, headers and chunked bodies, plus a harness that
 feeds the same input to the C original and the port and reports any difference in verdict, consumed
-length or parsed fields. I wanted to find out whether a safe rewrite behaves like the original by
-testing it, not by saying so.
+length or parsed fields. I built it to check, with tests, whether a safe rewrite behaves like the
+original.
 
 The port forbids `unsafe` and has no dependencies. The C side is vendored unmodified and runs under
 AddressSanitizer and UBSan in CI, in both its portable and its SSE4.2 code paths. The harness is
